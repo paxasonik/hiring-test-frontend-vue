@@ -5,22 +5,21 @@
       class="toolbar__search"
       placeholder="Search by name or email"
     />
-    <UiSegmentedControl v-model="status" :options="STATUS_OPTIONS" aria-label="Filter by status" />
+    <UiSegmentedControl
+      v-model="status"
+      :options="STATUS_FILTER_OPTIONS"
+      aria-label="Filter by status"
+    />
   </div>
 </template>
 
 <script setup>
 import UiSearchInput from './ui/UiSearchInput.vue'
 import UiSegmentedControl from './ui/UiSegmentedControl.vue'
+import { STATUS_FILTER_ALL, STATUS_FILTER_OPTIONS } from '../constants/userStatus.js'
 
 const search = defineModel('search', { type: String, default: '' })
-const status = defineModel('status', { type: String, default: 'all' })
-
-const STATUS_OPTIONS = [
-  { value: 'all', label: 'All' },
-  { value: 'active', label: 'Active' },
-  { value: 'inactive', label: 'Inactive' },
-]
+const status = defineModel('status', { type: String, default: STATUS_FILTER_ALL })
 </script>
 
 <style scoped>

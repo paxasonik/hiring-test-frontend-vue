@@ -21,7 +21,7 @@
             v-if="!visibleUsers.length"
             key="empty"
             variant="info"
-            message="No users match your search."
+            message="No users to show."
           />
           <UsersList v-else key="list" :users="visibleUsers" />
         </Transition>
@@ -31,49 +31,15 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { fetchUsers } from './api/mock.js'
+import { useUsers } from './composables/useUsers.js'
+import { useUsersFilter } from './composables/useUsersFilter.js'
 import UsersList from './components/UsersList.vue'
 import UsersToolbar from './components/UsersToolbar.vue'
 import UiSpinner from './components/ui/UiSpinner.vue'
 import UiAlert from './components/ui/UiAlert.vue'
 
-const users = ref([])
-const isLoading = ref(true)
-const error = ref('')
-
-const searchQuery = ref('')
-const statusFilter = ref('all')
-
-const visibleUsers = computed(() => {
-  const query = searchQuery.value.trim().toLowerCase()
-
-  return users.value.filter((user) => {
-    const matchesStatus = statusFilter.value === 'all' || user.status === statusFilter.value
-    const matchesQuery =
-      !query ||
-      user.name.toLowerCase().includes(query) ||
-      user.email.toLowerCase().includes(query)
-
-    return matchesStatus && matchesQuery
-  })
-})
-
-async function loadUsers() {
-  isLoading.value = true
-  error.value = ''
-
-  try {
-    users.value = await fetchUsers()
-  } catch (e) {
-    users.value = []
-    error.value = e?.message || 'Something went wrong. Please try again.'
-  } finally {
-    isLoading.value = false
-  }
-}
-
-onMounted(loadUsers)
+const { users, isLoading, error } = useUsers()
+const { searchQuery, statusFilter, visibleUsers } = useUsersFilter(users)
 </script>
 
 <style scoped>

@@ -12,6 +12,7 @@
 <script setup>
 import { computed } from 'vue'
 import UiTag from './ui/UiTag.vue'
+import { getStatusVariant } from '../constants/userStatus.js'
 
 const props = defineProps({
   user: {
@@ -20,7 +21,7 @@ const props = defineProps({
   },
 })
 
-const statusVariant = computed(() => (props.user.status === 'active' ? 'success' : 'danger'))
+const statusVariant = computed(() => getStatusVariant(props.user.status))
 </script>
 
 <style scoped>
