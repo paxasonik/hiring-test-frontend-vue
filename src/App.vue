@@ -2,16 +2,24 @@
   <div class="app">
     <h1>Users</h1>
 
-    <UiSpinner v-if="isLoading" label="Loading users…" />
+    <Transition name="fade" mode="out-in">
+      <UiSpinner v-if="isLoading" key="loading" label="Loading users…" />
 
-    <UiAlert v-else-if="error" variant="danger" title="Couldn't load users" :message="error" />
+      <UiAlert
+        v-else-if="error"
+        key="error"
+        variant="danger"
+        title="Couldn't load users"
+        :message="error"
+      />
 
-    <div v-else class="content">
-      <UsersToolbar v-model:search="searchQuery" v-model:status="statusFilter" />
+      <div v-else key="content" class="content">
+        <UsersToolbar v-model:search="searchQuery" v-model:status="statusFilter" />
 
-      <UiAlert v-if="!visibleUsers.length" variant="info" message="No users match your search." />
-      <UsersList v-else :users="visibleUsers" />
-    </div>
+        <UiAlert v-if="!visibleUsers.length" variant="info" message="No users match your search." />
+        <UsersList v-else :users="visibleUsers" />
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -77,5 +85,22 @@ h1 {
 .content {
   display: grid;
   gap: 16px;
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: none;
+  }
 }
 </style>

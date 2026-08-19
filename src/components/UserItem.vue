@@ -29,6 +29,15 @@ const statusVariant = computed(() => (props.user.status === 'active' ? 'success'
   border: 1px solid #e0e0e0;
   border-radius: 6px;
   background: #f9f9f9;
+  animation: user-item-in 0.3s ease both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@keyframes user-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 .user-name {
@@ -46,5 +55,11 @@ const statusVariant = computed(() => (props.user.status === 'active' ? 'success'
 .user-meta {
   display: flex;
   gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-item {
+    animation: none;
+  }
 }
 </style>
