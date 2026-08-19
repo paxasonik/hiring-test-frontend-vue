@@ -6,20 +6,43 @@
 
     <UiAlert v-else-if="error" variant="danger" title="Couldn't load users" :message="error" />
 
-    <UsersList v-else :users="users" />
+    <div v-else class="content">
+      <UsersToolbar v-model:search="searchQuery" v-model:status="statusFilter" />
+
+      <UiAlert v-if="!visibleUsers.length" variant="info" message="No users match your search." />
+      <UsersList v-else :users="visibleUsers" />
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { fetchUsers } from './api/mock.js'
 import UsersList from './components/UsersList.vue'
+import UsersToolbar from './components/UsersToolbar.vue'
 import UiSpinner from './components/ui/UiSpinner.vue'
 import UiAlert from './components/ui/UiAlert.vue'
 
 const users = ref([])
 const isLoading = ref(true)
 const error = ref('')
+
+const searchQuery = ref('')
+const statusFilter = ref('all')
+
+const visibleUsers = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+
+  return users.value.filter((user) => {
+    const matchesStatus = statusFilter.value === 'all' || user.status === statusFilter.value
+    const matchesQuery =
+      !query ||
+      user.name.toLowerCase().includes(query) ||
+      user.email.toLowerCase().includes(query)
+
+    return matchesStatus && matchesQuery
+  })
+})
 
 async function loadUsers() {
   isLoading.value = true
@@ -49,5 +72,10 @@ onMounted(loadUsers)
 h1 {
   color: #333;
   margin-bottom: 20px;
+}
+
+.content {
+  display: grid;
+  gap: 16px;
 }
 </style>
