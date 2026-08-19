@@ -31,14 +31,6 @@ defineProps({
   border: 1px solid;
   border-radius: 6px;
   font-size: 14px;
-  animation: alert-in 0.25s ease both;
-}
-
-@keyframes alert-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
 }
 
 .alert__title {
@@ -66,11 +58,5 @@ defineProps({
   background: #ffebee;
   border-color: #ffcdd2;
   color: #c62828;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .alert {
-    animation: none;
-  }
 }
 </style>

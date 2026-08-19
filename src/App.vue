@@ -16,8 +16,15 @@
       <div v-else key="content" class="content">
         <UsersToolbar v-model:search="searchQuery" v-model:status="statusFilter" />
 
-        <UiAlert v-if="!visibleUsers.length" variant="info" message="No users match your search." />
-        <UsersList v-else :users="visibleUsers" />
+        <Transition name="fade" mode="out-in">
+          <UiAlert
+            v-if="!visibleUsers.length"
+            key="empty"
+            variant="info"
+            message="No users match your search."
+          />
+          <UsersList v-else key="list" :users="visibleUsers" />
+        </Transition>
       </div>
     </Transition>
   </div>
@@ -89,7 +96,7 @@ h1 {
 
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.18s ease;
+  transition: opacity 0.12s ease;
 }
 
 .fade-enter-from,
